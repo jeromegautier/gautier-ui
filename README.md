@@ -1,7 +1,7 @@
 # Gautier UI v0.1
 
-A complete, opinionated UI charte in one markdown file — for humans and AI coding agents.
-One accent. Two typefaces. Six greys. Everything else must earn its place.
+A whole UI design system in one ~19 KB markdown file — no dependencies, no build. For humans
+and AI coding agents. One accent. Two typefaces. Six greys. Everything else must earn its place.
 
 ## Use it in 3 steps
 
