@@ -1,0 +1,863 @@
+<!-- Gautier UI v0.1 · Jérôme Gautier · https://jeromegautier.info · MIT -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAUTIER UI · Preview — living reference</title>
+<style>
+/* ============================================================
+   GAUTIER UI v0.1 · PREVIEW — living reference of the
+   Gautier UI charte (Swiss typographic style). Self-contained:
+   file://, zero dependencies, zero build — everything you see
+   is in this one file, CSS + JS, copy as is. Each module
+   demonstrates one rule; the final token block copies in one
+   click. Companion spec: Gautier-ui.md (same folder).
+   Mark: the Gautier family armoirie (five lozenges in cross).
+   Sample data: the family's own record, Geneva 1508 → 1960.
+   Tool demo: the armoirie plotter (line work, 5 paths).
+
+   Rule #1 — FUNCTION FIRST: spacing, typography, colors and
+   grey levels exist only to serve a function. Every value
+   must prove its job.
+   ============================================================ */
+:root{
+  /* ═══ BRAND — two typefaces, one color, one mode. The only lines you may edit ═══ */
+  --accent:#e2231a;    /* your accent — one color, everywhere (or use the Accent picker below) */
+  --font:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;   /* your grotesque (UI) */
+  --font-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;    /* your mono (data literals) */
+  /* mode: light (default) or dark — toggle sets data-theme="dark" on <html> */
+  /* ═══════════ everything below is the method — do not edit ═══════════ */
+
+  /* ink ramp — grey is the ONLY value channel (Gautier-ui.md §3) */
+  --ink-900:#141414;   /* primary text, full ink             */
+  --ink-700:#3d3d3d;   /* strong secondary text              */
+  --ink-500:#727272;   /* tertiary / muted                   */
+  --ink-300:#b0b0b0;   /* faint marks / background series    */
+  --ink-200:#dcdcdc;   /* hairlines / borders                */
+  --ink-100:#eeeeee;   /* faint grid fills                   */
+  --paper:#ffffff;     /* fixed */
+  --desk:#e6e6e6;      /* "desk" background */
+  /* DASHBOARD regime — cards only (Gautier-ui.md §6) */
+  --r-dash:8px;
+  --shadow-dash:0 1px 2px rgba(0,0,0,.06), 0 8px 24px rgba(0,0,0,.10);
+}
+/* dark — a designed inverse (its own ramp), not a filter:
+   lighter paper, clearer desk/paper separation, stronger inks. */
+:root[data-theme=dark]{
+  --paper:#242424;     /* night paper — clearly lighter than the desk */
+  --desk:#121212;
+  --ink-900:#f2f2f2;   --ink-700:#d6d6d6;   --ink-500:#9a9a9a;
+  --ink-300:#616161;   --ink-200:#3f3f3f;   --ink-100:#2f2f2f;
+  --shadow-dash:0 1px 2px rgba(0,0,0,.5), 0 8px 24px rgba(0,0,0,.6);
+}
+*{ box-sizing:border-box; }
+html,body{ margin:0; }
+body{
+  font-family:var(--font);
+  font-variant-numeric:tabular-nums;
+  -webkit-font-smoothing:antialiased;
+  background:var(--desk);
+  color:var(--ink-900);
+  line-height:1.45;
+  padding:24px;
+  counter-reset:sec;
+}
+h1{ font-size:15px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; margin:0 0 2px; }
+.sub{ font-size:12px; color:var(--ink-500); margin:0 0 6px; max-width:72ch; }
+.sub b{ color:var(--accent); font-weight:700; }
+.motto{ font-size:12px; color:var(--ink-900); margin:0 0 18px; max-width:72ch; border-left:2px solid var(--accent); padding-left:10px; }
+
+/* --- module grid ---
+   This page IS a dashboard: modules use the DASHBOARD regime (8px cards +
+   shadow). The TOOL regime is shown as a framed object inside it: the
+   generator-window mockup ("Tool regime" section). */
+.grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:16px; align-items:start; }
+.panel{ background:var(--paper); border-radius:var(--r-dash); box-shadow:var(--shadow-dash); padding:16px 16px 14px; display:flex; flex-direction:column; }
+.span2{ grid-column:span 2; }
+.full{ grid-column:1/-1; }
+@media (max-width:700px){ .span2{ grid-column:auto; } }
+.panel > h2, .zone > h2{
+  counter-increment:sec; font-size:11px; font-weight:700; letter-spacing:.12em;
+  text-transform:uppercase; margin:0 0 12px; color:var(--ink-900);
+}
+.panel > h2::before, .zone > h2::before{ content:counter(sec,decimal-leading-zero) "  "; color:var(--accent); }
+.cap{ font-size:11px; color:var(--ink-500); margin:12px 0 0; padding-top:8px; border-top:1px solid var(--ink-100); }
+.cap b{ color:var(--ink-900); }
+.cap .r{ color:var(--accent); font-weight:700; }
+
+/* ---- adjustable ink ramp ---- */
+.chip{ display:grid; grid-template-columns:44px 1fr auto; align-items:center; gap:12px; padding:5px 0; border-bottom:1px solid var(--ink-100); }
+.chip:last-child{ border-bottom:0; }
+.sw{ width:44px; height:26px; border:1px solid var(--ink-200); }
+.chip label{ font-size:11px; color:var(--ink-500); }
+.chip .role{ color:var(--ink-900); font-weight:700; }
+.chip input[type=text]{
+  font-family:var(--font-mono); font-size:11px; width:80px; padding:3px 6px;
+  border:1px solid var(--ink-200); border-radius:0; text-align:right;
+  background:var(--paper); color:var(--ink-700);
+}
+.chip input[type=text]:focus{ outline:none; border-color:var(--ink-900); }
+
+/* ---- text hierarchy ---- */
+.tx{ margin:0 0 6px; }
+.tx.l9{ color:var(--ink-900); font-size:15px; font-weight:700; }
+.tx.l7{ color:var(--ink-700); font-size:13px; }
+.tx.l5{ color:var(--ink-500); font-size:12px; }
+.tx.l3{ color:var(--ink-300); font-size:11px; letter-spacing:.08em; text-transform:uppercase; }
+
+/* ---- table ---- */
+table{ border-collapse:collapse; width:100%; font-size:12px; }
+th,td{ text-align:right; padding:6px 8px; border-bottom:1px solid var(--ink-200); }
+th{ color:var(--ink-500); font-weight:700; font-size:10px; letter-spacing:.08em; text-transform:uppercase; }
+td:first-child,th:first-child{ text-align:left; color:var(--ink-900); }
+td{ color:var(--ink-700); }
+tr .hot{ color:var(--accent); font-weight:700; }
+
+/* ---- controls: THE slider ----
+   Round: white ringed thumb + shadow, quiet dark fill (JS fillRange).
+   Rejected on purpose: accent-colored fill (too loud), accent thumb. */
+.row{ display:grid; grid-template-columns:1fr 46px; gap:10px; align-items:center; margin:0 0 12px; }
+.row label{ font-size:11px; color:var(--ink-500); letter-spacing:.06em; text-transform:uppercase; grid-column:1/3; margin-bottom:-4px; }
+input[type=range]{ width:100%; margin:0; -webkit-appearance:none; appearance:none; height:3px; background:var(--ink-200); border-radius:0; }
+input[type=range]::-webkit-slider-thumb{ -webkit-appearance:none; width:15px; height:15px; border-radius:50%; background:#fff; border:1px solid var(--ink-300); cursor:pointer; box-shadow:0 1px 3px rgba(0,0,0,.3); }
+input[type=range]::-moz-range-thumb{ width:15px; height:15px; border-radius:50%; background:#fff; border:1px solid var(--ink-300); cursor:pointer; box-shadow:0 1px 3px rgba(0,0,0,.3); }
+.val{ font-size:12px; color:var(--accent); font-weight:700; text-align:right; }
+.btn{ font-family:var(--font); font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+  padding:8px 14px; border:1px solid var(--ink-900); background:var(--paper); color:var(--ink-900); border-radius:0; cursor:pointer; }
+.btn:hover{ background:var(--ink-900); color:var(--paper); }
+.btn[disabled]{ color:var(--ink-300); border-color:var(--ink-200); cursor:not-allowed; }
+.btn[disabled]:hover{ background:var(--paper); color:var(--ink-300); }
+select,input.field{ font-family:var(--font); font-size:12px; padding:6px 8px; border:1px solid var(--ink-200);
+  border-radius:0; background:var(--paper); color:var(--ink-900); }
+
+/* keyboard focus — VISIBLE everywhere (minimal style never deletes the outline) */
+:focus-visible{ outline:2px solid var(--ink-900); outline-offset:2px; }
+
+/* toggle — same family as the slider thumb (white ringed knob + shadow) */
+.tgl{ position:relative; width:34px; height:20px; flex:none; -webkit-appearance:none; appearance:none;
+  cursor:pointer; background:var(--ink-200); border-radius:10px; margin:0; transition:background .15s; }
+.tgl:checked{ background:var(--ink-900); }
+.tgl::after{ content:""; position:absolute; top:2px; left:2px; width:16px; height:16px; border-radius:50%;
+  box-sizing:border-box; background:#fff; border:1px solid var(--ink-300);
+  box-shadow:0 1px 3px rgba(0,0,0,.3); transition:left .15s; }
+.tgl:checked::after{ left:16px; border-color:var(--ink-900); }
+.tglrow{ display:flex; align-items:center; gap:10px; margin:10px 0; font-size:11px; color:var(--ink-700); }
+.tglrow label{ cursor:pointer; }
+
+/* form — field anatomy & states */
+.f-field{ margin:0 0 14px; }
+.f-field label{ display:block; font-size:11px; font-weight:700; letter-spacing:.06em;
+  text-transform:uppercase; color:var(--ink-700); margin-bottom:5px; }
+.f-field .req{ color:var(--accent); }
+.f-in{ width:100%; font-family:var(--font); font-size:12px; padding:7px 9px;
+  border:1px solid var(--ink-200); border-radius:0; background:var(--paper); color:var(--ink-900); }
+.f-in:focus{ outline:none; border-color:var(--ink-900); }
+.f-in::placeholder{ color:var(--ink-300); }
+.f-help{ font-size:10.5px; color:var(--ink-500); margin:4px 0 0; }
+.f-field.err .f-in{ border-color:var(--accent); }
+.f-err{ font-size:10.5px; color:var(--accent); font-weight:700; margin:4px 0 0; }
+
+/* dialog — TOOL regime: sharp, ink frame, shown on a desk patch */
+.dlg-desk{ background:var(--desk); padding:22px; display:flex; align-items:center; justify-content:center; }
+.dlg{ background:var(--paper); border:1px solid var(--ink-900); padding:16px; max-width:300px;
+  box-shadow:0 8px 30px rgba(0,0,0,.18); }
+.dlg-t{ font-size:13px; font-weight:700; margin:0 0 6px; }
+.dlg-m{ font-size:11.5px; color:var(--ink-700); margin:0 0 14px; line-height:1.5; }
+.dlg-b{ display:flex; gap:8px; justify-content:flex-end; }
+.btn.primary{ background:var(--ink-900); color:var(--paper); }
+.btn.primary:hover{ background:var(--ink-700); }
+
+/* drop zone — hairline dashed, plain words, no illustration */
+.dz{ border:1px dashed var(--ink-300); padding:18px; text-align:center; font-size:11px;
+  color:var(--ink-500); cursor:pointer; margin-top:2px; }
+.dz:hover{ border-color:var(--ink-900); color:var(--ink-900); }
+.dz b{ color:var(--ink-900); }
+
+/* empty state — plain grey, no illustration */
+.empty{ font-size:11px; color:var(--ink-500); padding:14px 0 6px; }
+
+/* states & feedback */
+.prog{ display:flex; align-items:center; gap:10px; margin:10px 0; }
+.prog .plabel{ font-size:11px; color:var(--ink-500); flex:none; }
+.prog .track{ flex:1; height:3px; background:var(--ink-100); position:relative; }
+.prog .fillb{ position:absolute; top:0; bottom:0; left:0; width:62%; background:var(--ink-900); }
+.prog .pc{ font-size:11px; color:var(--ink-900); font-weight:700; flex:none; }
+.msg{ font-size:11px; margin:8px 0; }
+.mono{ font-family:var(--font-mono); font-size:.95em; }
+.msg.ok{ color:var(--ink-900); }
+.msg.err{ color:var(--accent); font-weight:700; }
+
+
+/* ---- DASHBOARD regime: mockup (8px cards + shadow) ---- */
+.dash-head{ background:var(--paper); border-radius:var(--r-dash); box-shadow:var(--shadow-dash);
+  padding:12px 16px; display:flex; justify-content:space-between; align-items:center; gap:14px;
+  flex-wrap:wrap; margin-bottom:14px; }
+.dash-title{ font-size:13px; font-weight:700; letter-spacing:.02em; }
+.dash{ display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:14px; }
+.card{ background:var(--paper); border-radius:var(--r-dash); box-shadow:var(--shadow-dash); padding:16px; }
+.card h3{ margin:0 0 6px; font-size:10px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-500); }
+.card .big{ font-size:26px; font-weight:700; color:var(--ink-900); line-height:1.1; }
+.card .delta{ font-size:11px; color:var(--ink-500); margin-top:2px; }
+.card .delta.alert{ color:var(--accent); font-weight:700; }
+.card.wide{ grid-column:span 2; }
+@media (max-width:700px){ .card.wide{ grid-column:auto; } }
+
+/* ---- graphes ---- */
+svg text{ font-family:var(--font); }
+.bars{ display:flex; align-items:flex-end; gap:10px; height:120px; padding-top:6px; border-bottom:1px solid var(--ink-900); }
+.bars .bar{ flex:1; background:var(--ink-300); }
+.bars .bar.hot{ background:var(--accent); }
+.barlab{ display:flex; gap:10px; margin-top:4px; }
+.barlab span{ flex:1; text-align:center; font-size:10px; color:var(--ink-500); }
+
+/* small multiples */
+.sm-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:10px; }
+.sm{ border:1px solid var(--ink-100); padding:8px 10px 6px; }
+.sm h3{ margin:0 0 2px; font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-500); }
+.sm .n{ font-size:14px; font-weight:700; color:var(--ink-900); }
+.sm .n.r{ color:var(--accent); }
+
+/* heatmap */
+.hm{ display:grid; gap:2px; }
+.hm .cell{ height:22px; }
+.hm .lab{ font-size:10px; color:var(--ink-500); display:flex; align-items:center; height:22px; }
+.hm .collab{ font-size:9px; color:var(--ink-300); text-align:center; letter-spacing:.04em; }
+
+/* ---- TOOL regime: generator-window mockup (flat, sharp, hairlines) ----
+   Modeled on a real generator UI from the atelier — sidebar with sticky topbar,
+   rows of label + slider + editable value field, format chips, notes inside the
+   UI, stats at the bottom, paper with 1px ring + soft shadow (the shadow of the
+   depicted object, not of the chrome). */
+.zone{ grid-column:1/-1; }
+.tool{ background:var(--paper); border:1px solid var(--ink-900); border-radius:0; counter-reset:tsec; }
+.t-top{ display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; padding:10px 14px; border-bottom:1px solid var(--ink-900); }
+.t-title{ font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
+.t-title .sub{ display:block; font-weight:400; font-size:10px; letter-spacing:.02em; text-transform:none; color:var(--ink-500); margin-top:2px; }
+/* stepper — numbered step navigation */
+.stepper{ display:flex; gap:4px; align-items:center; }
+.step{ font-size:11px; padding:5px 10px 7px; color:var(--ink-500); border-radius:0; cursor:pointer;
+  border-bottom:2px solid transparent; }
+.step .n{ color:var(--ink-300); font-weight:700; }
+.step.done .n{ color:var(--ink-900); }
+.step.active{ color:var(--ink-900); font-weight:700; border-bottom:2px solid var(--accent); }
+.step.active .n{ color:var(--ink-900); }
+/* app tile (dashboard header): the brand lives on the chrome, not in the data */
+.app-ico{ width:26px; height:26px; border-radius:6px; background:var(--accent); flex:none;
+  display:inline-flex; align-items:center; justify-content:center; }
+.app-ico svg{ display:block; }
+.t-body{ display:flex; min-height:300px; }
+.t-side{ width:250px; flex:none; border-right:1px solid var(--ink-200); padding:14px; }
+.t-sec{ font-size:10px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin:16px 0 8px; padding-bottom:5px; border-bottom:1px solid var(--ink-100); }
+.t-sec:first-child{ margin-top:0; }
+.t-sec::before{ counter-increment:tsec; content:counter(tsec,decimal-leading-zero) "  "; color:var(--accent); }
+/* tool row: fixed label + slider + EDITABLE value field */
+.t-row{ display:flex; align-items:center; gap:8px; margin:9px 0; }
+.t-row label{ flex:0 0 78px; color:var(--ink-500); font-size:11px; }
+.t-row input[type=range]{ flex:1 1 0; min-width:0; }
+.t-val{ flex:0 0 46px; width:46px; text-align:right; font-size:11px; color:var(--accent);
+  border:1px solid var(--ink-200); background:var(--paper); padding:3px 4px; font-family:var(--font); }
+.t-val:focus{ outline:none; border-color:var(--accent); }
+.t-note{ font-size:10.5px; color:var(--ink-500); line-height:1.5; margin:8px 0 0; }
+.fmt-grid{ display:flex; flex-wrap:wrap; gap:5px; }
+.fmt-item{ font-size:11px; padding:5px 9px; border:1px solid var(--ink-200); border-left:2px solid transparent; color:var(--ink-700); cursor:pointer; }
+.fmt-item.active{ border-left-color:var(--accent); background:rgba(226,35,26,.06); color:var(--ink-900); font-weight:700; }
+.t-btn{ display:block; width:100%; padding:9px; margin-top:10px; border:1px solid var(--ink-900); background:var(--paper);
+  color:var(--ink-900); cursor:pointer; font-family:var(--font); font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
+.t-btn:hover{ background:var(--ink-900); color:var(--paper); }
+.t-main{ flex:1; background:var(--desk); display:flex; align-items:center; justify-content:center; padding:24px; }
+.t-paper{ background:var(--paper); width:210px; height:150px; position:relative;
+  box-shadow:0 0 0 1px var(--ink-900), 0 8px 30px rgba(0,0,0,.18); }
+.t-paper .crop{ position:absolute; inset:14px; border:1px dashed var(--ink-300); }
+.t-paper .origin{ position:absolute; left:-4px; bottom:-4px; width:8px; height:8px; background:var(--accent); }
+.t-paper svg{ position:absolute; inset:0; width:100%; height:100%; color:var(--ink-900); }
+.t-stats{ display:flex; gap:20px; padding:7px 14px; border-top:1px solid var(--ink-200); font-size:11px; color:var(--ink-500); }
+.t-stats b{ color:var(--ink-900); font-weight:700; }
+@media (max-width:700px){ .t-body{ flex-direction:column; } .t-side{ width:auto; border-right:none; border-bottom:1px solid var(--ink-200); } }
+
+/* ---- token output ---- */
+pre{ background:#141414; color:#e8e8e8; padding:14px 16px; font-size:12px; line-height:1.55;
+  overflow:auto; margin:0; font-family:var(--font-mono); }  /* terminal block: constant in both modes */
+pre .k{ color:#b0b0b0; } pre .v{ color:#fff; } pre .r{ color:#ff6a5f; }
+.tools{ display:flex; gap:8px; margin-bottom:14px; align-items:center; flex-wrap:wrap; }
+.tools .note{ font-size:11px; color:var(--ink-500); }
+
+/* footer — the signature travels with the file */
+.foot{ font-size:11px; color:var(--ink-500); margin:24px 0 8px; }
+.foot a{ color:var(--ink-900); text-decoration:none; border-bottom:1px solid var(--accent); }
+.foot a:hover{ border-bottom-width:2px; }
+
+/* grayscale test — nothing may rely on color alone */
+body.gray .grid{ filter:grayscale(1); }
+</style>
+</head>
+<body>
+  <div style="display:flex; gap:24px; align-items:center; margin:6px 0 10px;">
+    <svg viewBox="0 0 174.7 340.6" style="height:44px;width:auto;display:block;fill:currentColor" aria-label="Gautier armoirie"><polygon points="58.7 57.1 87.4 .5 116 57.1 116 57.1 87.4 113.7 58.7 57.1 58.7 57.1"/><polygon points="58.7 170.1 87.4 113.5 116 170.1 116 170.1 87.4 226.7 58.7 170.1 58.7 170.1"/><polygon points="117 170.1 145.6 113.5 174.2 170.1 174.2 170.1 145.6 226.7 117 170.1 117 170.1"/><polygon points=".5 170.1 29.1 113.5 57.8 170.1 57.8 170.1 29.1 226.7 .5 170.1 .5 170.1"/><polygon points="58.7 283.5 87.4 226.9 116 283.5 116 283.5 87.4 340.1 58.7 283.5 58.7 283.5"/></svg>
+    <h1 style="margin:0">Gautier UI · Preview — living reference</h1>
+  </div>
+  <p class="sub">The living reference of the <b>Gautier UI</b> charte (Swiss typographic style) —
+  one self-contained file, zero dependencies, <code>file://</code>. Each caption is a rule; the
+  token block (§14) ships it. Spec: <b>Gautier-ui.md</b> · v0.1</p>
+  <p class="motto">Function first — spacing, typography, colors and grey levels exist only to serve a
+  function. Every value must prove its job; when in doubt, it goes.</p>
+
+  <div class="tools">
+    <label class="note" for="accPick" style="font-weight:700;color:var(--ink-900)">Accent</label>
+    <input type="color" id="accPick" value="#e2231a" style="width:34px;height:30px;padding:2px;border:1px solid var(--ink-200);border-radius:0;background:var(--paper);cursor:pointer">
+    <input type="text" id="accHex" value="#e2231a" style="width:76px;font-family:var(--font-mono);font-size:11px;padding:6px;border:1px solid var(--ink-200);border-radius:0;text-align:right;background:var(--paper);color:var(--ink-900)">
+    <span class="note" id="accWarn"></span>
+    <button class="btn" id="toggleMode">Mode: light</button>
+    <button class="btn" id="toggleGray">Grayscale: off</button>
+    <button class="btn" id="reset">Reset</button>
+    <span class="note">Accent + mode = the entire customization. The page and the token block follow live.</span>
+  </div>
+
+  <div class="grid">
+
+    <!-- 01 adjustable ink ramp -->
+    <section class="panel">
+      <h2>Ink ramp (adjustable)</h2>
+      <div id="ramp"></div>
+      <p class="cap"><b>Grey is the only value channel</b> — six named steps, no improvised greys.
+      The fields show the <b>current mode's</b> ramp; edits are a session sandbox.</p>
+    </section>
+
+    <!-- 02 text hierarchy -->
+    <section class="panel">
+      <h2>Text hierarchy</h2>
+      <p class="tx l9">900 · Title / full ink · most important</p>
+      <p class="tx l7">700 · Strong secondary · everyday reading</p>
+      <p class="tx l5">500 · Tertiary / muted · units, quiet labels</p>
+      <p class="tx l3">300 · faint label in caps</p>
+      <p class="cap">The eye meets the most important thing <b>first</b> — through position, size and
+      ink level, not through piled-up colors. Spaced caps: <b>short labels only</b>.</p>
+    </section>
+
+    <!-- 03 table -->
+    <section class="panel">
+      <h2>Table · hairlines behind</h2>
+      <table>
+        <thead><tr><th>Figure</th><th>Year</th><th>Office</th></tr></thead>
+        <tbody>
+          <tr><td>Louis Gautier</td><td class="hot">1508</td><td>Citizen, notary</td></tr>
+          <tr><td>Jean-Antoine</td><td>1704</td><td>Councillor, historian</td></tr>
+          <tr><td>Raoul</td><td>1889</td><td>Observatory director</td></tr>
+          <tr><td>Hélène</td><td>1937</td><td>CLAFG founder</td></tr>
+        </tbody>
+      </table>
+      <p class="cap"><b>Exact values go in a table</b>, not in a chart. Tabular numerals; 1px hairlines
+      always <b>under</b> the data.</p>
+    </section>
+
+    <!-- 04 controls: the slider -->
+    <section class="panel">
+      <h2>Controls · the slider</h2>
+      <div class="row"><label>Amplitude</label>
+        <input type="range" min="0" max="100" value="62" id="s1"><span class="val" id="v1">62</span></div>
+      <div class="row"><label>Margin (mm)</label>
+        <input type="range" min="10" max="20" value="15" id="s2"><span class="val" id="v2">15</span></div>
+      <div class="tglrow"><input type="checkbox" class="tgl" id="tg1" checked><label for="tg1">Invert over / under</label></div>
+      <div class="tglrow"><input type="checkbox" class="tgl" id="tg2"><label for="tg2">J and G on two pens</label></div>
+      <div style="display:flex; gap:8px; margin-top:4px;">
+        <select><option>A3 portrait</option><option>70×70</option></select>
+        <button class="btn">Export</button>
+      </div>
+      <p class="cap"><b>Slider</b>: white thumb, quiet dark fill — the <span class="r">accent</span>
+      is reserved for the active value. <b>Toggle</b>: same family; dark track = on.
+      <b>Focus is always visible</b> (hit Tab).</p>
+    </section>
+
+    <!-- 05 states & feedback -->
+    <section class="panel">
+      <h2>States &amp; feedback</h2>
+      <div class="prog"><span class="plabel">Scanning the register…</span><div class="track"><div class="fillb"></div></div><span class="pc">62 %</span></div>
+      <p class="msg ok">Indexed ✓ &nbsp;<span class="mono">histoire_de_geneve_vol9_1914.pdf</span></p>
+      <p class="msg err">✕ Import failed — page 1691 unreadable</p>
+      <button class="btn" disabled>Compute</button>
+      <p class="cap">Working = <b>ink</b> (thin bar, tabular %). Success = <b>plain</b> — a tool's
+      normal state. <b>Only the error is <span class="r">accent-colored</span></b>: an anomaly,
+      the accent's job. No green, no orange, ever.</p>
+    </section>
+
+    <!-- 06 form & dialog -->
+    <section class="panel span2">
+      <h2>Form · field states &amp; dialog</h2>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px;" class="form-grid">
+        <div>
+          <div class="f-field">
+            <label>Register name <span class="req">*</span></label>
+            <input class="f-in" value="gautier_1508">
+            <p class="f-help">Lowercase, no spaces — used in export filenames.</p>
+          </div>
+          <div class="f-field err">
+            <label>Record year <span class="req">*</span></label>
+            <input class="f-in" value="1507">
+            <p class="f-err">✕ Out of range — the record begins in 1508.</p>
+          </div>
+          <div class="f-field">
+            <label>Notes</label>
+            <input class="f-in" placeholder="Optional">
+          </div>
+          <div class="dz"><b>Drop the register (CSV)</b> or click to browse — plain words, hairline
+          dash, no illustration.</div>
+        </div>
+        <div class="dlg-desk">
+          <div class="dlg">
+            <h3 class="dlg-t">Overwrite export?</h3>
+            <p class="dlg-m"><span class="mono">gautier_tree_1508-1960.svg</span> already exists. Overwriting
+            replaces it permanently — this cannot be undone.</p>
+            <div class="dlg-b"><button class="btn">Cancel</button><button class="btn primary">Overwrite</button></div>
+          </div>
+        </div>
+      </div>
+      <p class="cap"><b>Errors sit inline, under their field</b> — the only accent-colored state.
+      <b>Dialog</b>: sharp ink frame, primary action inverted. Destructive? <b>The sentence warns,
+      not the button color.</b></p>
+    </section>
+
+    <!-- 07 bars -->
+    <section class="panel">
+      <h2>Bars · value = height</h2>
+      <div class="bars">
+        <div class="bar" style="height:34%"></div><div class="bar" style="height:52%"></div>
+        <div class="bar hot" style="height:100%"></div><div class="bar" style="height:74%"></div>
+        <div class="bar" style="height:46%"></div>
+      </div>
+      <div class="barlab"><span>16th</span><span>17th</span><span>18th</span><span>19th</span><span>20th</span></div>
+      <p class="cap">Quantity = <b>position</b>, never hue. Bars start at <b>zero</b>.
+      The <span class="r">accent</span> marks the anomaly, nothing else.</p>
+    </section>
+
+    <!-- 08 lines -->
+    <section class="panel span2">
+      <h2>Lines · direct labels</h2>
+      <div id="lineChart"></div>
+      <p class="cap"><b>No legend</b> — labels live at line ends. Featured series 900, context 500/300,
+      grid behind. One <span class="r">accent</span> point. &gt; 4 series → small multiples (§10).</p>
+    </section>
+
+    <!-- 09 dot plot -->
+    <section class="panel">
+      <h2>Dot plot · effect-ordered</h2>
+      <div id="dotPlot"></div>
+      <p class="cap"><b>Effect ordering</b>: sorted by the value you are showing, not alphabetically.
+      Common scale, one <span class="r">salient</span> point.</p>
+    </section>
+
+    <!-- 10 small multiples -->
+    <section class="panel span2">
+      <h2>Small multiples · shared scale</h2>
+      <div class="sm-grid" id="sparks"></div>
+      <p class="cap"><b>Compare by repetition</b>: same scale, same framing, the accent in the same
+      place — one module <span class="r">flagged</span>.</p>
+    </section>
+
+    <!-- 11 heatmap -->
+    <section class="panel">
+      <h2>Heatmap · sequential ramp</h2>
+      <div id="heat"></div>
+      <p class="cap">A "degree" gradient = the <b>ink ramp</b>, never a second hue. Test: the
+      "Grayscale" button must change <b>nothing</b> about how this reads.</p>
+    </section>
+
+    <!-- 12 dashboard regime: mockup -->
+    <section class="zone">
+      <h2>Dashboard regime · mockup</h2>
+      <div class="dash-head">
+        <span style="display:flex; align-items:center; gap:10px;"><span class="app-ico"><svg viewBox="0 0 174.7 340.6" style="height:17px;width:auto;display:block;fill:#fff" aria-label="Gautier armoirie"><polygon points="58.7 57.1 87.4 .5 116 57.1 116 57.1 87.4 113.7 58.7 57.1 58.7 57.1"/><polygon points="58.7 170.1 87.4 113.5 116 170.1 116 170.1 87.4 226.7 58.7 170.1 58.7 170.1"/><polygon points="117 170.1 145.6 113.5 174.2 170.1 174.2 170.1 145.6 226.7 117 170.1 117 170.1"/><polygon points=".5 170.1 29.1 113.5 57.8 170.1 57.8 170.1 29.1 226.7 .5 170.1 .5 170.1"/><polygon points="58.7 283.5 87.4 226.9 116 283.5 116 283.5 87.4 340.1 58.7 283.5 58.7 283.5"/></svg></span><span class="dash-title">Gautier · Family Record</span></span>
+        <span class="stepper">
+          <span class="step done"><span class="n">1 ·</span> Data</span>
+          <span class="step active"><span class="n">2 ·</span> Configure</span>
+          <span class="step"><span class="n">3 ·</span> Review</span>
+          <span class="step"><span class="n">4 ·</span> Export</span>
+        </span>
+      </div>
+      <div class="dash">
+        <div class="card"><h3>Citizens of Geneva since</h3><div class="big">1508</div><div class="delta">Louis Gautier, notary</div></div>
+        <div class="card"><h3>Histoire de Genève</h3><div class="big">9 vol.</div><div class="delta">kept sealed until 1896</div></div>
+        <div class="card"><h3>Observatory directorship</h3><div class="big">42 yrs</div><div class="delta">Raoul Gautier, 1889–1931</div></div>
+        <div class="card"><h3>Suffrage referendum</h3><div class="big">1953</div><div class="delta alert">57% no — won in 1960</div></div>
+        <div class="card"><h3>Next chapter</h3><div class="empty">No data yet — the record continues.</div></div>
+        <div class="card wide"><h3>Hélène Gautier-Pictet · 1946</h3>
+          <div style="font-size:13px; color:var(--ink-700); line-height:1.5; padding-top:2px;">"For women,
+          the right to vote is not an end — it is a starting point."</div></div>
+        <div class="card wide"><h3>Offices held / generation</h3><div id="dashLine"></div></div>
+        <div class="card wide"><h3>By branch</h3><div id="dashBars"></div></div>
+      </div>
+      <p class="cap" style="border-color:var(--ink-200)"><b>The card is the unit of reading.</b>
+      The brand (here: the Gautier armoirie) lives on the chrome, never in the data. Stepper
+      underlined, KPIs tabular, charts follow §07–§11. One <span class="r">accent</span> per view:
+      <b>the alert</b>.</p>
+    </section>
+
+    <!-- 13 tool regime: generator-window mockup -->
+    <section class="zone">
+      <h2>Tool regime · generator window</h2>
+      <div class="tool">
+        <div class="t-top">
+          <span class="t-title">Gautier Armoirie · plotter
+            <span class="sub">five lozenges in cross · line work, no fills · the family mark</span>
+          </span>
+          <span class="stepper">
+            <span class="step done"><span class="n">1 ·</span> Draw</span>
+            <span class="step active"><span class="n">2 ·</span> Format</span>
+            <span class="step"><span class="n">3 ·</span> Ink</span>
+            <span class="step"><span class="n">4 ·</span> Export</span>
+          </span>
+        </div>
+        <div class="t-body">
+          <aside class="t-side">
+            <div class="t-sec">Format</div>
+            <div class="fmt-grid">
+              <span class="fmt-item">A6</span>
+              <span class="fmt-item active">A5</span>
+              <span class="fmt-item">A4</span>
+              <span class="fmt-item">30×30</span>
+            </div>
+            <div class="t-row" style="margin-top:12px"><label>Margin (mm)</label>
+              <input type="range" min="5" max="20" step="0.5" value="10" id="t1"><input type="number" class="t-val" id="vt1" value="10" step="0.5"></div>
+            <div class="t-sec">Lozenges</div>
+            <div class="t-row"><label>Ratio (%)</label>
+              <input type="range" min="30" max="90" value="51" id="t2"><input type="number" class="t-val" id="vt2" value="51"></div>
+            <div class="t-row"><label>Tilt (°)</label>
+              <input type="range" min="-30" max="30" value="0" id="t3"><input type="number" class="t-val" id="vt3" value="0"></div>
+            <div class="t-row"><label>Gap</label>
+              <input type="range" min="0" max="100" value="24" id="t4"><input type="number" class="t-val" id="vt4" value="24"></div>
+            <p class="t-note"><b>Five lozenges in cross</b> — the Gautier mark, drawn as outlines,
+            one path per lozenge: plotter-ready. The docs live <b>inside</b> the UI, next to the
+            control they explain.</p>
+            <div class="t-sec">Export</div>
+            <button class="t-btn">Export SVG (plotter)</button>
+          </aside>
+          <div class="t-main">
+            <div class="t-paper">
+              <svg viewBox="0 0 210 150">
+                <!-- the armoirie as LINE WORK — one outlined path per lozenge, plotter-ready -->
+                <g transform="translate(74.2,15) scale(0.353)" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round">
+                  <polygon points="58.7 57.1 87.4 .5 116 57.1 87.4 113.7"/>
+                  <polygon points="58.7 170.1 87.4 113.5 116 170.1 87.4 226.7"/>
+                  <polygon points="117 170.1 145.6 113.5 174.2 170.1 145.6 226.7"/>
+                  <polygon points=".5 170.1 29.1 113.5 57.8 170.1 29.1 226.7"/>
+                  <polygon points="58.7 283.5 87.4 226.9 116 283.5 87.4 340.1"/>
+                </g>
+              </svg>
+              <div class="crop"></div>
+              <div class="origin"></div>
+            </div>
+          </div>
+        </div>
+        <div class="t-stats">
+          <span>Format: <b>A5</b></span>
+          <span>Lozenges: <b>5</b></span>
+          <span>Paths: <b>5</b></span>
+        </div>
+      </div>
+      <p class="cap" style="border-color:var(--ink-200)"><b>TOOL regime</b>, after a real generator:
+      flat, sharp, hairlines — numbered sidebar, editable value fields, notes inside the UI, stats
+      below. The paper's soft shadow belongs to the <b>object</b>, not the chrome. <b>Tilt</b> is
+      symmetric, so its fill grows from the <b>center</b> — at zero the bar is empty, it never
+      lies. Inside this dashboard page, the tool window is a framed object, like paper on a desk.</p>
+    </section>
+
+    <!-- 14 tokens -->
+    <section class="panel full">
+      <h2>Resulting tokens</h2>
+      <div class="tools"><button class="btn" id="copy">Copy the block</button><span class="note" id="copied"></span></div>
+      <pre id="out"></pre>
+    </section>
+
+  </div>
+
+  <p class="foot">Gautier UI v0.1 · from the pen-plotter atelier of
+  <a href="https://jeromegautier.info">Jérôme Gautier</a>, Geneva ·
+  <a href="https://www.instagram.com/jerome_gautier_art/">Instagram</a> · MIT license</p>
+
+<script>
+/* ============ adjustable ramp ============ */
+const KEYS = [
+  ['--ink-900','primary text, full ink'],
+  ['--ink-700','strong secondary text'],
+  ['--ink-500','tertiary / muted'],
+  ['--ink-300','faint marks / background series'],
+  ['--ink-200','hairlines / borders'],
+  ['--ink-100','faint grid fills'],
+];
+const DEFAULTS = {
+  '--ink-900':'#141414','--ink-700':'#3d3d3d','--ink-500':'#727272',
+  '--ink-300':'#b0b0b0','--ink-200':'#dcdcdc','--ink-100':'#eeeeee'
+};
+const root = document.documentElement;
+const rampEl = document.getElementById('ramp');
+const outEl = document.getElementById('out');
+const cs = k => getComputedStyle(root).getPropertyValue(k).trim();
+
+function buildRamp(){
+  rampEl.innerHTML='';
+  KEYS.forEach(([k,use])=>{
+    const row = document.createElement('div'); row.className='chip';
+    row.innerHTML =
+      `<span class="sw" style="background:var(${k})"></span>`+
+      `<label><span class="role">${k}</span><br>${use}</label>`+
+      `<input type="text" data-key="${k}" value="${cs(k)}">`;
+    rampEl.appendChild(row);
+  });
+  rampEl.querySelectorAll('input[data-key]').forEach(inp=>{
+    inp.addEventListener('input', e=>{
+      const v = e.target.value.trim();
+      if(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(v)){
+        root.style.setProperty(e.target.dataset.key, v);
+        renderAll();
+      }
+    });
+  });
+}
+/* ============ named scales ============ */
+const TYPE_SCALE = [
+  ['--type-100',10,'axis labels, graduations'],
+  ['--type-200',11,'UI labels, buttons, notes'],
+  ['--type-300',12,'body text, tables'],
+  ['--type-400',13,'subheadings'],
+  ['--type-500',15,'window / page titles'],
+  ['--type-900',26,'large figures (KPIs)'],
+];
+const SP_SCALE = [
+  ['--sp-100',4,'micro: chip gaps'],
+  ['--sp-200',8,'within a component'],
+  ['--sp-300',12,'between control rows'],
+  ['--sp-400',16,'card / panel padding'],
+  ['--sp-500',24,'between modules'],
+  ['--sp-600',32,'page breathing room'],
+];
+function initScales(){
+  TYPE_SCALE.forEach(([k,v])=>root.style.setProperty(k, v+'px'));
+  SP_SCALE.forEach(([k,v])=>root.style.setProperty(k, v+'px'));
+}
+
+function renderTokens(){
+  const lines = KEYS.map(([k])=>{
+    const use = KEYS.find(x=>x[0]===k)[1];
+    return `  <span class="k">${k.padEnd(9,' ')}</span>:<span class="v">${cs(k)}</span>;   /* ${use} */`;
+  });
+  const tLines = TYPE_SCALE.map(([k,,use])=>
+    `  <span class="k">${k.padEnd(10,' ')}</span>:<span class="v">${cs(k)}</span>;   /* ${use} */`);
+  const sLines = SP_SCALE.map(([k,,use])=>
+    `  <span class="k">${k.padEnd(10,' ')}</span>:<span class="v">${cs(k)}</span>;   /* ${use} */`);
+  outEl.innerHTML =
+`:root{
+  <span class="k">--accent</span> :<span class="r">${cs('--accent')}</span>;   /* your brand accent — the one color, everywhere */
+  <span class="k">--font</span>  :<span class="v">"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif</span>;  /* your grotesque (UI) */
+  <span class="k">--font-mono</span>:<span class="v">ui-monospace,"SF Mono",Menlo,Consolas,monospace</span>;  /* your mono (data literals) */
+${lines.join('\n')}
+  <span class="k">--paper</span>  :<span class="v">#ffffff</span>;   /* fixed */
+  <span class="k">--desk</span>   :<span class="v">#e6e6e6</span>;   /* "desk" background */
+  <span class="k">--r-dash</span> :<span class="v">8px</span>;       /* dashboard regime only */
+  <span class="k">--shadow-dash</span>:<span class="v">0 1px 2px rgba(0,0,0,.06), 0 8px 24px rgba(0,0,0,.10)</span>;
+  /* named scales — every size and gap is one of these steps */
+${tLines.join('\n')}
+${sLines.join('\n')}
+}
+/* dark — a designed inverse (its own ramp), not a filter */
+:root[data-theme="dark"]{
+  <span class="k">--paper</span>  :<span class="v">#242424</span>;   <span class="k">--desk</span>:<span class="v">#121212</span>;
+  <span class="k">--ink-900</span>:<span class="v">#f2f2f2</span>; <span class="k">--ink-700</span>:<span class="v">#d6d6d6</span>; <span class="k">--ink-500</span>:<span class="v">#9a9a9a</span>;
+  <span class="k">--ink-300</span>:<span class="v">#616161</span>; <span class="k">--ink-200</span>:<span class="v">#3f3f3f</span>; <span class="k">--ink-100</span>:<span class="v">#2f2f2f</span>;
+  <span class="k">--shadow-dash</span>:<span class="v">0 1px 2px rgba(0,0,0,.5), 0 8px 24px rgba(0,0,0,.6)</span>;
+}`;
+}
+
+/* ============ charts (built SVG, zero dependencies) ============ */
+function poly(data, X, Y){ return data.map((v,i)=>`${X(i)},${Y(v)}`).join(' '); }
+
+function renderLine(){
+  const el = document.getElementById('lineChart');
+  const W=560,H=170,L=30,R=76,T=12,B=22;
+  const X=i=>L+i*(W-L-R)/11, Y=v=>T+(1-v/100)*(H-T-B);
+  const A=[22,30,28,40,46,44,58,58,66,72,70,84];   // featured: Scholars
+  const S=[15,18,24,22,30,34,32,40,44,42,50,54];   // context: Officers
+  const C=[35,32,30,34,30,28,30,26,28,24,26,22];   // context: Physicians
+  let g='';
+  [0,25,50,75,100].forEach(v=>{
+    g+=`<line x1="${L}" y1="${Y(v)}" x2="${W-R}" y2="${Y(v)}" stroke="var(--ink-100)" stroke-width="1"/>`+
+       `<text x="${L-6}" y="${Y(v)+3}" text-anchor="end" font-size="9" fill="var(--ink-300)">${v}</text>`;
+  });
+  el.innerHTML =
+`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">
+  ${g}
+  <polyline points="${poly(C,X,Y)}" fill="none" stroke="var(--ink-300)" stroke-width="1.4"/>
+  <polyline points="${poly(S,X,Y)}" fill="none" stroke="var(--ink-500)" stroke-width="1.4"/>
+  <polyline points="${poly(A,X,Y)}" fill="none" stroke="var(--ink-900)" stroke-width="1.8"/>
+  <circle cx="${X(11)}" cy="${Y(84)}" r="3.5" fill="var(--accent)"/>
+  <text x="${X(11)+8}" y="${Y(84)-8}" font-size="10" font-weight="700" fill="var(--accent)">84</text>
+  <text x="${X(11)+8}" y="${Y(84)+4}" font-size="10" font-weight="700" fill="var(--ink-900)">Scholars</text>
+  <text x="${X(11)+8}" y="${Y(54)+4}" font-size="10" fill="var(--ink-500)">Officers</text>
+  <text x="${X(11)+8}" y="${Y(22)+4}" font-size="10" fill="var(--ink-300)">Physicians</text>
+</svg>`;
+}
+
+function renderDots(){
+  const el = document.getElementById('dotPlot');
+  const rows=[['Raoul',42,true],['Hélène',36,false],['Jean-Antoine',27,false],['Louis',18,false]];
+  const W=280,H=rows.length*26+14,L=76,R=54;
+  const X=v=>L+v/50*(W-L-R);
+  let s='';
+  rows.forEach(([lab,v,hot],i)=>{
+    const y=16+i*26;
+    s+=`<text x="${L-8}" y="${y+3}" text-anchor="end" font-size="10" fill="var(--ink-500)">${lab}</text>`+
+       `<line x1="${L}" y1="${y}" x2="${W-R}" y2="${y}" stroke="var(--ink-100)" stroke-width="1"/>`+
+       `<circle cx="${X(v)}" cy="${y}" r="4" fill="${hot?'var(--accent)':'var(--ink-900)'}"/>`+
+       (hot?`<text x="${X(v)+9}" y="${y+3}" font-size="10" font-weight="700" fill="var(--accent)">${v} yrs</text>`:'');
+  });
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">${s}</svg>`;
+}
+
+function renderSparks(){
+  const el = document.getElementById('sparks');
+  const series=[
+    ['Officers',[40,44,42,50,48,55,52,58,56,60,58,62],false],
+    ['Physicians',[30,36,40,38,46,50,54,58,62,66,68,71],false],
+    ['Scholars',[20,28,34,40,46,54,58,66,70,76,80,84],true],
+    ['Bankers',[52,50,48,50,46,48,44,46,44,46,44,45],false],
+  ];
+  el.innerHTML='';
+  series.forEach(([name,d,hot])=>{
+    const W=120,H=40, X=i=>2+i*(W-4)/11, Y=v=>2+(1-v/100)*(H-4);
+    const last=d[d.length-1];
+    el.insertAdjacentHTML('beforeend',
+`<div class="sm"><h3>${name}</h3>
+<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">
+  <polyline points="${poly(d,X,Y)}" fill="none" stroke="var(--ink-900)" stroke-width="1.4"/>
+  <circle cx="${X(11)}" cy="${Y(last)}" r="2.6" fill="${hot?'var(--accent)':'var(--ink-900)'}"/>
+</svg>
+<div class="n${hot?' r':''}">${last}</div></div>`);
+  });
+}
+
+function renderHeat(){
+  const el = document.getElementById('heat');
+  const rows=['Officers','Physicians','Scholars','Bankers'];
+  const data=[
+    [2,3,6,5,2],
+    [1,2,3,5,6],
+    [2,4,4,5,6],
+    [1,2,3,4,3],
+  ];
+  const bin=['var(--ink-100)','var(--ink-200)','var(--ink-300)','var(--ink-500)','var(--ink-700)','var(--ink-900)'];
+  const cols=['16th','17th','18th','19th','20th'];
+  let html=`<div class="hm" style="grid-template-columns:64px repeat(5,1fr)">`;
+  html+=`<div></div>`; cols.forEach(c=>{ html+=`<div class="collab">${c}</div>`; });
+  rows.forEach((r,ri)=>{
+    html+=`<div class="lab">${r}</div>`;
+    data[ri].forEach(v=>{ html+=`<div class="cell" style="background:${bin[v-1]}"></div>`; });
+  });
+  el.innerHTML=html+'</div>';
+}
+
+function renderDashboard(){
+  const W=250,H=70, X=i=>4+i*(W-8)/11, Y=v=>6+(1-v/100)*(H-12);
+  const d=[30,42,38,50,56,52,64,60,70,74,72,84];
+  document.getElementById('dashLine').innerHTML=
+`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">
+  <polyline points="${poly(d,X,Y)}" fill="none" stroke="var(--ink-900)" stroke-width="1.6"/>
+  <circle cx="${X(11)}" cy="${Y(84)}" r="3" fill="var(--ink-900)"/>
+</svg>`;
+  /* no accent here: the dashboard view's single accent is the KPI alert —
+     the featured series is featured through VALUE (ink-900), not hue */
+  const bars=[['Officers',62],['Physicians',71],['Scholars',84,true],['Bankers',45]];
+  let s=''; const BW=250,BH=70;
+  bars.forEach(([lab,v,hot],i)=>{
+    const bw=44, x=10+i*(BW-20)/4+8, h=v/100*(BH-24), y=BH-14-h;
+    s+=`<rect x="${x}" y="${y}" width="${bw}" height="${h}" fill="${hot?'var(--ink-900)':'var(--ink-300)'}"/>`+
+       `<text x="${x+bw/2}" y="${BH-3}" text-anchor="middle" font-size="8" fill="var(--ink-500)">${lab}</text>`;
+  });
+  document.getElementById('dashBars').innerHTML=
+`<svg viewBox="0 0 ${BW} ${BH}" style="width:100%;height:auto;display:block">
+  <line x1="6" y1="${BH-14}" x2="${BW-6}" y2="${BH-14}" stroke="var(--ink-900)" stroke-width="1"/>${s}</svg>`;
+}
+
+function renderAll(){ renderTokens(); renderLine(); renderDots(); renderSparks(); renderHeat(); renderDashboard(); }
+
+/* ============ brand accent configurator ============
+   The entire customization surface: one color. Guard: WCAG contrast vs white —
+   ≥ 3:1 required for UI marks, ≥ 4.5:1 if the accent ever carries text. */
+const accPick=document.getElementById('accPick'), accHex=document.getElementById('accHex'),
+      accWarn=document.getElementById('accWarn');
+function lum(hex){
+  let h=hex.replace('#',''); if(h.length===3) h=[...h].map(c=>c+c).join('');
+  const [r,g,b]=[0,2,4].map(i=>parseInt(h.substr(i,2),16)/255)
+    .map(v=>v<=0.03928 ? v/12.92 : Math.pow((v+0.055)/1.055,2.4));
+  return 0.2126*r+0.7152*g+0.0722*b;
+}
+function setAccent(hex){
+  if(!/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(hex)) return;
+  root.style.setProperty('--accent',hex);
+  let full=hex; if(full.length===4) full='#'+[...full.slice(1)].map(c=>c+c).join('');
+  accPick.value=full; if(document.activeElement!==accHex) accHex.value=full;
+  /* contrast vs the CURRENT paper — the guard follows the mode */
+  const La=lum(full), Lp=lum(cs('--paper'));
+  const c=(Math.max(La,Lp)+0.05)/(Math.min(La,Lp)+0.05);
+  if(c<3){ accWarn.textContent=`⚠ ${c.toFixed(1)}:1 on paper — needs ≥ 3:1`; accWarn.style.color='var(--accent)'; accWarn.style.fontWeight='700'; }
+  else if(c<4.5){ accWarn.textContent=`${c.toFixed(1)}:1 on paper — OK for marks, not for text (4.5:1)`; accWarn.style.color='var(--ink-500)'; accWarn.style.fontWeight='400'; }
+  else { accWarn.textContent=`${c.toFixed(1)}:1 on paper ✓`; accWarn.style.color='var(--ink-500)'; accWarn.style.fontWeight='400'; }
+  renderTokens();
+}
+accPick.addEventListener('input',()=>setAccent(accPick.value));
+accHex.addEventListener('input',()=>setAccent(accHex.value.trim()));
+
+/* ============ mode : light / dark (a designed inverse, persisted) ============ */
+const modeBtn=document.getElementById('toggleMode');
+function setMode(dark){
+  if(dark) document.documentElement.setAttribute('data-theme','dark');
+  else document.documentElement.removeAttribute('data-theme');
+  modeBtn.textContent='Mode: '+(dark?'dark':'light');
+  try{ localStorage.setItem('gautier_theme', dark?'dark':''); }catch(e){}
+  buildRamp();                      /* hex fields show the CURRENT mode's computed ramp */
+  setAccent(accHex.value.trim());   /* re-run guard + tokens against the new paper */
+}
+modeBtn.addEventListener('click',()=>setMode(!document.documentElement.hasAttribute('data-theme')));
+try{ setMode(localStorage.getItem('gautier_theme')==='dark'); }catch(e){ setMode(false); }
+
+/* ============ page tools ============ */
+document.getElementById('toggleGray').addEventListener('click', e=>{
+  document.body.classList.toggle('gray');
+  e.target.textContent = 'Grayscale: ' + (document.body.classList.contains('gray')?'on':'off');
+});
+document.getElementById('reset').addEventListener('click', ()=>{
+  Object.entries(DEFAULTS).forEach(([k,v])=>root.style.setProperty(k,v));
+  setAccent('#e2231a');
+  buildRamp(); renderAll();
+});
+document.getElementById('copy').addEventListener('click', ()=>{
+  navigator.clipboard?.writeText(outEl.textContent).then(
+    ()=>{ document.getElementById('copied').textContent='copied ✓'; setTimeout(()=>document.getElementById('copied').textContent='',1600); },
+    ()=>{ document.getElementById('copied').textContent='(select by hand)'; }
+  );
+});
+/* slider fill: quiet dark fill — copy this block into your tools.
+   Symmetric range (min<0<max): the fill grows from the CENTER (zero), not the left —
+   at zero the bar is empty, it never lies. */
+function fillRange(s){
+  const min=+s.min||0, max=+s.max||100;
+  const p=(s.value-min)/(max-min)*100;
+  if(min<0 && max>0){
+    const z=(0-min)/(max-min)*100, a=Math.min(z,p), b=Math.max(z,p);
+    s.style.background=`linear-gradient(to right, var(--ink-200) ${a}%, var(--ink-900) ${a}%, var(--ink-900) ${b}%, var(--ink-200) ${b}%)`;
+  } else {
+    s.style.background=`linear-gradient(to right, var(--ink-900) ${p}%, var(--ink-200) ${p}%)`;
+  }
+}
+document.querySelectorAll('input[type=range]').forEach(s=>{
+  fillRange(s);
+  s.addEventListener('input',()=>fillRange(s));
+});
+/* slider ↔ value-field binding (editable both ways) */
+[['s1','v1'],['s2','v2'],['t1','vt1'],['t2','vt2'],['t3','vt3'],['t4','vt4']].forEach(([sid,vid])=>{
+  const s=document.getElementById(sid), v=document.getElementById(vid);
+  if(!s||!v) return;
+  s.addEventListener('input',()=>{ if('value' in v && v.tagName==='INPUT') v.value=s.value; else v.textContent=s.value; });
+  if(v.tagName==='INPUT') v.addEventListener('input',()=>{ s.value=v.value; fillRange(s); });
+});
+initScales(); buildRamp(); renderAll();
+</script>
+</body>
+</html>
